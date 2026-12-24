@@ -1,6 +1,6 @@
-# 明镜选股 · 自然语言筛选研究原型
+![明镜选股 · 改一个条件，结果为什么变了？](docs/images/cover.png)
 
-[在线体验](https://mingjing-stock-lab-backup.onrender.com/) · [界面预览](#product-preview) · [验证记录](#current-evidence) · [本地启动](#本地启动)
+[在线体验](https://mingjing-stock-lab-backup.onrender.com/) · [看演示 · 40 秒](#walkthrough) · [产品决策](docs/decision.md) · [界面预览](#product-preview) · [验证记录](#current-evidence) · [本地启动](#本地启动)
 
 **把市盈率上限从 25 倍改成 10 倍，哪些公司会被排除？** 明镜选股让研究者先核对 AI 从自然语言中提取的条件，再由 Python 在同一份数据上重算，逐项解释结果为什么改变。
 
@@ -11,6 +11,19 @@
 1. **描述意图。** 输入「市盈率 PE TTM 大于 0 且小于 25 倍」，点击「让 AI 解析」。仅解析时不会取数。
 2. **核对再执行。** 检查指标、单位和两个不等号，确认后点击「获取真实数据并筛选」。查看每家公司入选、排除或未知的依据。
 3. **比较变化。** 把上限改为 10，重新确认后展开「比较修改前后」，点击「使用原快照重算并比较」。观察条件改变的影响。示例阈值只用于演示。
+
+## Walkthrough
+
+**40 秒 · 静音中文字幕**　[下载高清 MP4](https://raw.githubusercontent.com/yufangjun036-dotcom/mingjing-stock-lab/main/docs/media/demo.mp4) · [阅读产品决策](docs/decision.md)
+
+历史录屏节选 · 在 6 只样本中验证市盈率区间。画面来自同一次筛选，结果只适用于当时的快照。
+
+<details>
+<summary>展开观看动态预览（低帧率）</summary>
+
+![明镜选股 · 改一个条件，结果为什么变了？操作预览](docs/media/preview.gif)
+
+</details>
 
 ## Product preview
 
@@ -126,7 +139,7 @@
 
 缺失说明职责修复及最新78项回归见[缺失说明复验](docs/21_缺失说明修复与复验.md)。历史测试数量保持原轮次，不合并为模型正确率。
 
-最终交付阅读入口：[提交材料总览](docs/23_提交材料总览.md)；[可选演示脚本](docs/22_演示操作与讲解脚本.md)（尚无视频）。
+最终交付阅读入口：[提交材料总览](docs/23_提交材料总览.md)；[可选演示脚本](docs/22_演示操作与讲解脚本.md)（原始脚本，当前节选见上方演示）。
 
 </details>
 
