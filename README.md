@@ -14,7 +14,7 @@
 
 ## Walkthrough
 
-**40 秒 · 静音中文字幕**　[下载高清 MP4](https://raw.githubusercontent.com/yufangjun036-dotcom/mingjing-stock-lab/main/docs/media/demo.mp4) · [阅读产品决策](docs/decision.md)
+**40 秒 · 静音中文字幕**　[仓库视频文件](docs/media/demo.mp4) · [下载高清 MP4](https://raw.githubusercontent.com/yufangjun036-dotcom/mingjing-stock-lab/main/docs/media/demo.mp4) · [阅读产品决策](docs/decision.md)
 
 历史录屏节选 · 在 6 只样本中验证市盈率区间。画面来自同一次筛选，结果只适用于当时的快照。
 
