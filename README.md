@@ -1,20 +1,33 @@
-# 明镜选股｜受限研究演示
+# 明镜选股 · 自然语言筛选研究原型
 
-面向希望把自然语言选股意图变为可核验条件的投资研究用户。Python + Streamlit 界面，扶摇真实估值数据，OpenAI 解析意图，Python 确定性筛选。
+[在线体验](https://mingjing-stock-lab-backup.onrender.com/) · [界面预览](#product-preview) · [验证记录](#current-evidence) · [本地启动](#本地启动)
 
-**在线演示：https://mingjing-stock-lab-backup.onrender.com/ 。已完成一次云端 AI 解析、真实取数与同快照比较验收；免费实例休眠后首次打开需等待唤醒。** 已接通 PE TTM / PB MRQ、收入同比、归母净利同比、毛利率、60 日年化波动率、条件编辑、冲突校验、三态结果、逐字段证据、同快照比较、JSON 保存载入。股票池只有六只明确列出的开发样本，不代表全市场。财务累计口径已用茅台公告抽样确认，逐次取数做金额复算与供应商指标交叉核验；不声称每家公司均已逐份公告审计。
+**把市盈率上限从 25 倍改成 10 倍，哪些公司会被排除？** 明镜选股让研究者先核对 AI 从自然语言中提取的条件，再由 Python 在同一份数据上重算，逐项解释结果为什么改变。
 
-## 本地启动
+**范围**　仅覆盖 [6 只开发样本](data/universe.json)，数据来自扶摇。缺失值单独标为未知。演示不覆盖全市场，也不提供买卖建议。免费实例休眠后首次访问可能需要等待。
 
-已验证 Python 3.13。
+### 第一次体验，试着只改一个条件
 
-```bash
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/streamlit run app.py --server.address 127.0.0.1
-```
+1. **描述意图。** 输入「市盈率 PE TTM 大于 0 且小于 25 倍」，点击「让 AI 解析」。仅解析时不会取数。
+2. **核对再执行。** 检查指标、单位和两个不等号，确认后点击「获取真实数据并筛选」。查看每家公司入选、排除或未知的依据。
+3. **比较变化。** 把上限改为 10，重新确认后展开「比较修改前后」，点击「使用原快照重算并比较」。观察条件改变的影响。示例阈值只用于演示。
 
-服务端设置 `FUYAO_API_KEY` 和 `OPENAI_API_KEY`。本地可分别放入被 Git 忽略的 `.env.fuyao`、`.env.local`；不要上传真实密钥。环境变量优先。可选 `APP_CA_FILE` 指定可信证书，`OPENAI_PROXY` 指定模型专用代理。云端不要照搬本地代理。应用始终验证 HTTPS 证书。
+## Product preview
+
+[![明镜选股首页，包含需求输入和条件确认入口](docs/images/screening-start.png)](docs/images/screening-start.png)
+
+截图来自本仓库的本地启动页面，展示输入阶段。实际运行依赖模型与数据服务，接口不可用时请参考下方的验收记录。
+
+## Current evidence
+
+| 核对内容 | 可查看的依据 |
+| --- | --- |
+| AI 和程序分别做什么 | [意图解析](core/intent_parser.py)生成草案，[条件校验](core/condition_validator.py)检查冲突，[筛选引擎](core/screening_engine.py)按已确认条件判断。 |
+| 数据能否追溯 | [数据字典](docs/03_数据字典与核验记录.md)和[线上验收](docs/18_发布与用户验收.md)记录取数、复算和核对范围。 |
+| 缺失值如何解释 | [缺失说明复验](docs/21_缺失说明修复与复验.md)记录 78 项软件回归测试。这一数量不代表模型准确率。 |
+
+<details>
+<summary>展开使用步骤、代码结构与历次验收说明</summary>
 
 ## 使用
 
@@ -114,3 +127,17 @@ python3.13 -m venv .venv
 缺失说明职责修复及最新78项回归见[缺失说明复验](docs/21_缺失说明修复与复验.md)。历史测试数量保持原轮次，不合并为模型正确率。
 
 最终交付阅读入口：[提交材料总览](docs/23_提交材料总览.md)；[可选演示脚本](docs/22_演示操作与讲解脚本.md)（尚无视频）。
+
+</details>
+
+## 本地启动
+
+已验证 Python 3.13。
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/streamlit run app.py --server.address 127.0.0.1
+```
+
+服务端设置 `FUYAO_API_KEY` 和 `OPENAI_API_KEY`。本地可分别放入被 Git 忽略的 `.env.fuyao`、`.env.local`；不要上传真实密钥。环境变量优先。可选 `APP_CA_FILE` 指定可信证书，`OPENAI_PROXY` 指定模型专用代理。云端不要照搬本地代理。应用始终验证 HTTPS 证书。
